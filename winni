@@ -1,0 +1,50 @@
+import random
+
+def generate_math_problem():
+    """生成一道10以内的加减法练习题"""
+    num1 = random.randint(1, 10)
+    num2 = random.randint(1, 10)
+    # 随机选择加法(0)或减法(1)，减法确保结果非负
+    if random.randint(0, 1) == 0:
+        operator = "+"
+        answer = num1 + num2
+    else:
+        operator = "-"
+        # 保证被减数大于等于减数
+        if num1 < num2:
+            num1, num2 = num2, num1
+        answer = num1 - num2
+    return num1, operator, num2, answer
+
+def main():
+    print("欢迎参加10以内加减法测试！共10道题，开始吧～\n")
+    score = 0
+    total_questions = 10
+    
+    for i in range(1, total_questions + 1):
+        num1, op, num2, correct_ans = generate_math_problem()
+        # 获取用户输入并处理异常
+        while True:
+            try:
+                user_ans = int(input(f"第{i}题：{num1} {op} {num2} = "))
+                break
+            except ValueError:
+                print("请输入有效的数字哦～")
+        # 判断答案并计分
+        if user_ans == correct_ans:
+            print("回答正确！")
+            score += 1
+        else:
+            print(f"答错啦，正确答案是{correct_ans}")
+    
+    # 输出最终成绩
+    print(f"\n测试结束！你的得分是：{score}/{total_questions}")
+    if score == 10:
+        print("太棒啦，全对！你真是数学小能手～")
+    elif score >= 7:
+        print("表现不错，继续加油！")
+    else:
+        print("没关系，多练习几次就会更棒的！")
+
+if __name__ == "__main__":
+    main()
